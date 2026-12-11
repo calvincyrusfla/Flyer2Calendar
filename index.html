@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flyer2Calendar — snap a gig flyer, get a calendar event</title>
+  <meta name="description" content="Photograph a gig flyer and turn it into a calendar event. Runs entirely in your browser; your photos never leave your device.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230d0b14%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%233dffa0%22%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">Flyer<span>2</span>Calendar</a>
+    <nav><a href="./" aria-current="page">App</a><a href="how-it-works.html">How it works</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Snap the flyer. Get the gig in your calendar.</h1>
+      <p>For DJs and promoters juggling bookings: photograph a gig flyer and Flyer2Calendar reads the date, set time, venue and lineup, then makes a calendar event. Everything runs on your device — your photos are never uploaded.</p>
+    </section>
+
+    <section class="card" id="input-card">
+      <h2>1. Add a flyer</h2>
+      <div class="buttons">
+        <label class="btn primary">
+          Upload or take a photo
+          <input type="file" id="file-input" accept="image/*" hidden>
+        </label>
+        <button class="btn" id="webcam-btn" type="button">Use webcam</button>
+        <button class="btn ghost" id="sample-btn" type="button">Try a sample flyer</button>
+      </div>
+      <div id="webcam" class="webcam" hidden>
+        <video id="video" playsinline muted></video>
+        <div class="buttons">
+          <button class="btn primary" id="snap-btn" type="button">Capture</button>
+          <button class="btn ghost" id="stop-btn" type="button">Cancel</button>
+        </div>
+      </div>
+      <p class="hint">Tip: lay the flyer on a darker surface so its edges stand out, and avoid glare.</p>
+    </section>
+
+    <section class="card" id="stages-card" hidden>
+      <h2>2. What the app sees</h2>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="progress" id="progress-wrap" hidden><div id="progress-bar"></div></div>
+      <div class="stages">
+        <figure><canvas id="stage-original"></canvas><figcaption><b>Outline found</b> — contours (Lab 05)</figcaption></figure>
+        <figure><canvas id="stage-edges"></canvas><figcaption><b>Edge detection</b> — blur + Canny (Lab 08)</figcaption></figure>
+        <figure><canvas id="stage-flat"></canvas><figcaption><b>Straightened</b> — perspective transform (Lab 11)</figcaption></figure>
+        <figure><canvas id="stage-clean"></canvas><figcaption><b>Cleaned for reading</b> — adaptive threshold (Labs 01–02)</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="card" id="result-card" hidden>
+      <h2>3. Check the details</h2>
+      <p class="hint">Read by OCR (Lab 19). Fix anything it got wrong before saving.</p>
+      <form id="event-form" class="form">
+        <label>Event name<input id="f-title" type="text"></label>
+        <div class="row">
+          <label>Date<input id="f-date" type="date" required></label>
+          <label>Starts<input id="f-start" type="time"></label>
+          <label>Ends<input id="f-end" type="time"></label>
+        </div>
+        <label>Venue<input id="f-venue" type="text"></label>
+        <label>Address<input id="f-address" type="text"></label>
+        <label>Lineup <small>(one per line)</small><textarea id="f-lineup" rows="4"></textarea></label>
+        <div class="buttons">
+          <button class="btn primary" type="button" id="ics-btn">Download calendar file (.ics)</button>
+          <a class="btn" id="gcal-btn" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <button class="btn ghost" type="button" id="save-btn">Save to my gigs</button>
+        </div>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+      <details class="raw">
+        <summary>Text the OCR read <span id="ocr-conf"></span></summary>
+        <pre id="ocr-text"></pre>
+      </details>
+    </section>
+
+    <section class="card" id="history-card">
+      <h2>My gigs</h2>
+      <p class="hint">Saved in this browser only (IndexedDB).</p>
+      <ul id="history" class="history"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Flyer2Calendar · computer vision final project · images are processed on your device and never uploaded · <a href="how-it-works.html">How it works</a> · <a href="https://github.com/calvincyrusfla/Flyer2Calendar">Source on GitHub</a></p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

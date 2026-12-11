@@ -1,0 +1,147 @@
+[
+  {
+    "file": "flyer01.jpg",
+    "date": "2027-01-10",
+    "start": "23:00",
+    "venue": "The Vault Club",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle"
+  },
+  {
+    "file": "flyer02.jpg",
+    "date": "2026-12-21",
+    "start": "13:00",
+    "venue": "Palm Terrace",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle"
+  },
+  {
+    "file": "flyer03.jpg",
+    "date": "2026-12-19",
+    "start": "22:00",
+    "venue": "Sky Lounge",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: Instagram-style screenshot"
+  },
+  {
+    "file": "flyer04.jpg",
+    "date": "2027-01-15",
+    "start": "21:00",
+    "venue": "Room 305",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flat scan"
+  },
+  {
+    "file": "flyer05.jpg",
+    "date": "2026-12-27",
+    "start": "22:00",
+    "venue": "The Basement",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a wall at an angle"
+  },
+  {
+    "file": "flyer06.jpg",
+    "date": "2026-12-17",
+    "start": "20:30",
+    "venue": "Blue Note Bar",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle"
+  },
+  {
+    "file": "flyer07.jpg",
+    "date": "2026-12-20",
+    "start": "23:00",
+    "venue": "Warehouse 9",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle, glare"
+  },
+  {
+    "file": "flyer08.jpg",
+    "date": "2027-01-02",
+    "start": "22:00",
+    "venue": "Club Tropic",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: Instagram-style screenshot"
+  },
+  {
+    "file": "flyer09.jpg",
+    "date": "2026-12-13",
+    "start": "20:00",
+    "venue": "The Grand Ballroom",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flat scan",
+    "note": "Script font: OCR is trained mostly on plain print, so the cursive letters and the spelled-out time \"Eight PM\" are not read as a date and time."
+  },
+  {
+    "file": "flyer10.jpg",
+    "date": "2027-01-04",
+    "start": "15:00",
+    "venue": "South Pointe Park",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle"
+  },
+  {
+    "file": "flyer11.jpg",
+    "date": "2027-01-09",
+    "start": "00:00",
+    "venue": "Disco Hall",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a wall at an angle, dim light",
+    "note": "\"MIDNIGHT\" is a word, not a number, so the time rules never see a start time; the dim photo also lowers OCR confidence."
+  },
+  {
+    "file": "flyer12.jpg",
+    "date": "2026-12-30",
+    "start": "21:00",
+    "venue": "Record Room",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle"
+  },
+  {
+    "file": "flyer13.jpg",
+    "date": "2026-12-31",
+    "start": "21:00",
+    "venue": "Rooftop 21",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: Instagram-style screenshot"
+  },
+  {
+    "file": "flyer14.jpg",
+    "date": "2027-01-17",
+    "start": "22:00",
+    "venue": "The Cellar",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle, busy background",
+    "note": "The text is printed over a busy photo texture, so the adaptive threshold keeps speckles around the letters and OCR misreads them."
+  },
+  {
+    "file": "flyer15.jpg",
+    "date": "2027-01-12",
+    "start": "19:00",
+    "venue": "Cafe Luna",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a wall at an angle"
+  },
+  {
+    "file": "flyer16.jpg",
+    "date": "2026-12-26",
+    "start": "22:00",
+    "venue": "Sound Room",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle, motion blur",
+    "note": "Motion blur smears the thin strokes together, so \"10PM - 4AM\" is read as \"OPM - LAM\" and the venue line comes out as garbage."
+  },
+  {
+    "file": "flyer17.jpg",
+    "date": "2027-01-24",
+    "start": "22:00",
+    "venue": "Arcade Bar",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: Instagram-style screenshot"
+  },
+  {
+    "file": "flyer18.jpg",
+    "date": "2026-12-28",
+    "start": "16:00",
+    "venue": "The Garden",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle"
+  },
+  {
+    "file": "flyer19.jpg",
+    "date": "2027-01-08",
+    "start": "21:00",
+    "venue": "Lyric Theater",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle, steep angle",
+    "note": "Photographed at a steep angle: the straightening works, but the far end of the flyer had so few pixels that \"THU JAN 8\" came out as \"WDD\" after enlarging."
+  },
+  {
+    "file": "flyer20.jpg",
+    "date": "2026-12-12",
+    "start": "20:00",
+    "venue": "Starlight Lounge",
+    "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a wall at an angle, glare, dim light"
+  }
+]

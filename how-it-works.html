@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works — Flyer2Calendar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230d0b14%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%233dffa0%22%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">Flyer<span>2</span>Calendar</a>
+    <nav><a href="./">App</a><a href="how-it-works.html" aria-current="page">How it works</a></nav>
+  </header>
+
+  <main class="doc">
+    <section class="hero">
+      <h1>How it works</h1>
+      <p>Flyer2Calendar turns a photo of a gig flyer into a calendar event. It uses five computer vision techniques from all three course groups. Every step runs in your browser, so photos are never uploaded.</p>
+    </section>
+
+    <section class="card">
+      <h2>The pipeline</h2>
+      <div class="pipeline">
+        <span>Photo / webcam</span><i>→</i>
+        <span>Blur + Canny edges</span><i>→</i>
+        <span>Largest 4-corner contour</span><i>→</i>
+        <span>Perspective warp</span><i>→</i>
+        <span>Invert + adaptive threshold</span><i>→</i>
+        <span>OCR</span><i>→</i>
+        <span>Date / time / venue rules</span><i>→</i>
+        <span>.ics event</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Techniques</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Technique</th><th>Group</th><th>Lab</th><th>What it does here</th><th>File</th></tr></thead>
+        <tbody>
+          <tr><td>Filtering and edge detection (Gaussian blur, Canny)</td><td>A</td><td>08</td><td>Finds the flyer's border against the table or wall.</td><td><code>js/edges.js</code></td></tr>
+          <tr><td>Contours and shape measurement</td><td>B</td><td>05</td><td>Measures every outline and keeps the largest convex four-cornered shape: the flyer.</td><td><code>js/contours.js</code></td></tr>
+          <tr><td>Alignment: perspective transform</td><td>B</td><td>11</td><td>Straightens a flyer photographed at an angle into a flat page.</td><td><code>js/warp.js</code></td></tr>
+          <tr><td>Pixel arithmetic and adaptive thresholding</td><td>A</td><td>01, 02</td><td>Inverts dark neon flyers and turns the text black-on-white, even under uneven club lighting.</td><td><code>js/threshold.js</code></td></tr>
+          <tr><td>Text detection and recognition (OCR, Tesseract LSTM)</td><td>C</td><td>19</td><td>Reads the words on the cleaned flyer.</td><td><code>js/ocr.js</code></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="hint">After OCR, <code>js/parse.js</code> uses plain rules to pick out the date, times, venue, address and lineup, and <code>js/ics.js</code> writes the calendar file. Libraries: OpenCV.js 4.10 and Tesseract.js 5 (English model), both running as WebAssembly in the page.</p>
+    </section>
+
+    <section class="card" id="results">
+      <h2>How well it works</h2>
+      <p id="results-summary" class="hint">Loading test results…</p>
+      <div class="scores" id="scores"></div>
+      <h3>Confusion table</h3>
+      <p class="hint">For each field: read correctly, read but wrong, or not found at all.</p>
+      <div class="table-wrap"><table id="confusion"></table></div>
+      <h3>Every test image</h3>
+      <div class="table-wrap"><table id="per-image"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Two images it gets wrong, and why</h2>
+      <div class="failures" id="failures"><p class="hint">Loading…</p></div>
+    </section>
+
+    <section class="card">
+      <h2>Re-run the evaluation</h2>
+      <p class="hint">Runs the full pipeline on every image in <code>test/images/</code> and checks it against the right answers in <code>test/ground-truth.json</code>. Takes a minute or two. Nothing is uploaded: the test images are part of this website.</p>
+      <div class="buttons">
+        <button class="btn primary" id="run-eval" type="button">Run on the test set</button>
+        <button class="btn ghost" id="download-results" type="button" disabled>Download results.json</button>
+      </div>
+      <p class="status" id="eval-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>Limits and responsible use</h2>
+      <ul>
+        <li>Always check the date and time before you rely on the event. Stylized, hand-drawn or graffiti lettering, text printed over busy photos, and glare on glossy paper are where it fails most.</li>
+        <li>Dates with no year are assumed to be the next upcoming one. Numeric dates like 03/04 are read in US order (month/day).</li>
+        <li>Flyers often show photos of DJs and crowds. The app never uploads, stores or shares them on a server. Saved gigs keep only a small thumbnail, in your own browser, and you can delete them.</li>
+        <li>The OCR model was trained mostly on printed English text, so it does worse on other languages and on decorative fonts.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Credits: <a href="https://docs.opencv.org/4.10.0/">OpenCV.js</a> (Apache 2.0) · <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a> and the <a href="https://github.com/tesseract-ocr/tessdata">Tesseract English model</a> (Apache 2.0) · <a href="https://github.com/calvincyrusfla/Flyer2Calendar">Source on GitHub</a></p>
+  </footer>
+
+  <script type="module" src="js/evaluate.js"></script>
+</body>
+</html>
