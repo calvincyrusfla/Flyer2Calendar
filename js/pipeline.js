@@ -48,7 +48,7 @@ export function loadImageFromUrl(url) {
 
 // stages: optional { original, edges, flat, clean } canvases to draw each step into.
 export async function processFlyer(source, { stages = {}, onStatus = () => {}, onOcrProgress, ref } = {}) {
-  onStatus('Loading OpenCV…');
+  onStatus('Loading the vision library (OpenCV.js, about 10 MB the first time)…');
   const cv = await loadOpenCV();
   const t0 = performance.now();
   const inputCanvas = toCanvas(source);

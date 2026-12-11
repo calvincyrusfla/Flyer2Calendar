@@ -11,8 +11,10 @@ let current = null; // { thumbnail }
 let stream = null;
 let busy = false;
 
-// Start downloading OpenCV in the background so the first flyer is faster.
-loadOpenCV().catch(() => {});
+// Start downloading OpenCV in the background once the page is idle, so the first
+// flyer is faster without making the buttons wait while the page opens.
+const preload = () => loadOpenCV().catch(() => {});
+if ('requestIdleCallback' in window) requestIdleCallback(preload, { timeout: 3000 }); else setTimeout(preload, 1500);
 
 function setStatus(msg) { $('status').textContent = msg; }
 
@@ -23,8 +25,14 @@ function showProgress(p) {
   $('progress-bar').style.width = `${Math.round(p * 100)}%`;
 }
 
+function showWorking(msg) {
+  $('stages-card').hidden = false;
+  setStatus(msg);
+  $('stages-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 async function run(source) {
-  if (busy) return;
+  if (busy) { setStatus('Still working on the last flyer — one moment…'); return; }
   busy = true;
   $('stages-card').hidden = false;
   $('result-card').hidden = true;
@@ -51,7 +59,7 @@ async function run(source) {
   } catch (err) {
     console.error(err);
     showProgress(null);
-    setStatus(`Something went wrong: ${err.message}. Check your connection the first time (the app downloads its vision libraries once), then try again.`);
+    setStatus(`Something went wrong: ${err.message} The first run downloads the vision libraries (about 10 MB), so it needs an internet connection.`);
   } finally {
     busy = false;
   }
@@ -104,11 +112,13 @@ $('file-input').addEventListener('change', async e => {
   const file = e.target.files[0];
   e.target.value = '';
   if (!file) return;
-  try { run(await loadImageFromFile(file)); } catch (err) { alert(err.message); }
+  showWorking('Opening your photo…');
+  try { run(await loadImageFromFile(file)); } catch (err) { setStatus(err.message); }
 });
 
 $('sample-btn').addEventListener('click', async () => {
-  try { run(await loadImageFromUrl('assets/sample-flyer.jpg')); } catch (err) { alert(err.message); }
+  showWorking('Loading the sample flyer…');
+  try { run(await loadImageFromUrl('assets/sample-flyer.jpg')); } catch (err) { setStatus(err.message); }
 });
 
 $('webcam-btn').addEventListener('click', async () => {

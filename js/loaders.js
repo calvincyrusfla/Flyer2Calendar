@@ -3,18 +3,25 @@
 // only the libraries and the English OCR model are downloaded, and Tesseract caches its
 // model in IndexedDB so the second visit loads fast.
 
-const OPENCV_URL = 'https://docs.opencv.org/4.10.0/opencv.js';
+// OpenCV.js sources, fastest first. jsDelivr is a global CDN; docs.opencv.org is the
+// official copy but is often slow, so it is only a fallback.
+const OPENCV_URLS = [
+  'https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js',
+  'https://docs.opencv.org/4.10.0/opencv.js',
+];
 const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
 
-function loadScript(src) {
+function loadScript(src, timeoutMs = 0) {
   return new Promise((resolve, reject) => {
     const existing = document.querySelector(`script[src="${src}"]`);
     if (existing && existing.dataset.loaded) return resolve();
     const s = existing || document.createElement('script');
+    let timer = null;
+    if (timeoutMs) timer = setTimeout(() => reject(new Error(`Timed out loading ${src}`)), timeoutMs);
     s.src = src;
     s.async = true;
-    s.addEventListener('load', () => { s.dataset.loaded = '1'; resolve(); });
-    s.addEventListener('error', () => reject(new Error(`Could not load ${src}`)));
+    s.addEventListener('load', () => { clearTimeout(timer); s.dataset.loaded = '1'; resolve(); });
+    s.addEventListener('error', () => { clearTimeout(timer); reject(new Error(`Could not load ${src}`)); });
     if (!existing) document.head.appendChild(s);
   });
 }
@@ -23,8 +30,19 @@ let cvPromise = null;
 export function loadOpenCV() {
   if (cvPromise) return cvPromise;
   cvPromise = (async () => {
-    await loadScript(OPENCV_URL);
-    // Newer OpenCV.js builds expose cv as a Promise; older ones as a Module that
+    let lastError = null;
+    for (const url of OPENCV_URLS) {
+      try {
+        await loadScript(url, 60000);
+        lastError = null;
+        break;
+      } catch (e) {
+        lastError = e;
+        console.warn(e.message);
+      }
+    }
+    if (lastError) throw new Error('Could not download OpenCV.js. Check your internet connection and try again.');
+    // Some OpenCV.js builds expose cv as a Promise; others as a Module that
     // finishes initialising a moment later. Poll until cv.Mat exists.
     if (window.cv instanceof Promise) window.cv = await window.cv;
     const started = Date.now();
