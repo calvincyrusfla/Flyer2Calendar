@@ -1,0 +1,489 @@
+{
+  "ranAt": "2026-12-11T23:43:54.428Z",
+  "rows": [
+    {
+      "file": "flyer01.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle",
+      "note": "",
+      "expected": {
+        "date": "2027-01-10",
+        "start": "23:00",
+        "venue": "The Vault Club"
+      },
+      "got": {
+        "date": "2027-01-10",
+        "start": "23:00",
+        "venue": "The Vault Club"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "correct"
+      },
+      "ocrConfidence": 87,
+      "ms": 1567,
+      "error": null
+    },
+    {
+      "file": "flyer02.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle",
+      "note": "",
+      "expected": {
+        "date": "2026-12-21",
+        "start": "13:00",
+        "venue": "Palm Terrace"
+      },
+      "got": {
+        "date": "2026-12-21",
+        "start": "13:00",
+        "venue": "Palm Terrace"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "correct"
+      },
+      "ocrConfidence": 93,
+      "ms": 1029,
+      "error": null
+    },
+    {
+      "file": "flyer03.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: Instagram-style screenshot",
+      "note": "",
+      "expected": {
+        "date": "2026-12-19",
+        "start": "22:00",
+        "venue": "Sky Lounge"
+      },
+      "got": {
+        "date": "2026-12-19",
+        "start": "22:00",
+        "venue": "Sky Lounge"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "correct"
+      },
+      "ocrConfidence": 89,
+      "ms": 1225,
+      "error": null
+    },
+    {
+      "file": "flyer04.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flat scan",
+      "note": "",
+      "expected": {
+        "date": "2027-01-15",
+        "start": "21:00",
+        "venue": "Room 305"
+      },
+      "got": {
+        "date": "2027-01-15",
+        "start": "02:00",
+        "venue": "Room 305"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "wrong",
+        "venue": "correct"
+      },
+      "ocrConfidence": 91,
+      "ms": 975,
+      "error": null
+    },
+    {
+      "file": "flyer05.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a wall at an angle",
+      "note": "",
+      "expected": {
+        "date": "2026-12-27",
+        "start": "22:00",
+        "venue": "The Basement"
+      },
+      "got": {
+        "date": "2026-12-27",
+        "start": "22:00",
+        "venue": null
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "missed"
+      },
+      "ocrConfidence": 89,
+      "ms": 1070,
+      "error": null
+    },
+    {
+      "file": "flyer06.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle",
+      "note": "",
+      "expected": {
+        "date": "2026-12-17",
+        "start": "20:30",
+        "venue": "Blue Note Bar"
+      },
+      "got": {
+        "date": "2026-12-17",
+        "start": "20:30",
+        "venue": "Blue Note Bar"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "correct"
+      },
+      "ocrConfidence": 94,
+      "ms": 1016,
+      "error": null
+    },
+    {
+      "file": "flyer07.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle, glare",
+      "note": "",
+      "expected": {
+        "date": "2026-12-20",
+        "start": "23:00",
+        "venue": "Warehouse 9"
+      },
+      "got": {
+        "date": "2026-12-20",
+        "start": "23:00",
+        "venue": "Warehouse 9"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "correct"
+      },
+      "ocrConfidence": 86,
+      "ms": 865,
+      "error": null
+    },
+    {
+      "file": "flyer08.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: Instagram-style screenshot",
+      "note": "",
+      "expected": {
+        "date": "2027-01-02",
+        "start": "22:00",
+        "venue": "Club Tropic"
+      },
+      "got": {
+        "date": "2027-01-02",
+        "start": "22:00",
+        "venue": "Club Tropic"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "correct"
+      },
+      "ocrConfidence": 87,
+      "ms": 1151,
+      "error": null
+    },
+    {
+      "file": "flyer09.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flat scan",
+      "note": "Script font: OCR is trained mostly on plain print, so the cursive letters and the spelled-out time \"Eight PM\" are not read as a date and time.",
+      "expected": {
+        "date": "2026-12-13",
+        "start": "20:00",
+        "venue": "The Grand Ballroom"
+      },
+      "got": {
+        "date": "2026-12-13",
+        "start": null,
+        "venue": "The Grand Ballroom"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "missed",
+        "venue": "correct"
+      },
+      "ocrConfidence": 92,
+      "ms": 762,
+      "error": null
+    },
+    {
+      "file": "flyer10.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle",
+      "note": "",
+      "expected": {
+        "date": "2027-01-04",
+        "start": "15:00",
+        "venue": "South Pointe Park"
+      },
+      "got": {
+        "date": "2027-01-04",
+        "start": "15:00",
+        "venue": "Beach Boogie"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "wrong"
+      },
+      "ocrConfidence": 63,
+      "ms": 2273,
+      "error": null
+    },
+    {
+      "file": "flyer11.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a wall at an angle, dim light",
+      "note": "\"MIDNIGHT\" is a word, not a number, so the time rules never see a start time; the dim photo also lowers OCR confidence.",
+      "expected": {
+        "date": "2027-01-09",
+        "start": "00:00",
+        "venue": "Disco Hall"
+      },
+      "got": {
+        "date": "2027-01-09",
+        "start": "06:00",
+        "venue": "Disco Hall"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "wrong",
+        "venue": "correct"
+      },
+      "ocrConfidence": 91,
+      "ms": 894,
+      "error": null
+    },
+    {
+      "file": "flyer12.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle",
+      "note": "",
+      "expected": {
+        "date": "2026-12-30",
+        "start": "21:00",
+        "venue": "Record Room"
+      },
+      "got": {
+        "date": "2026-12-30",
+        "start": "21:00",
+        "venue": "Record Room"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "correct"
+      },
+      "ocrConfidence": 95,
+      "ms": 976,
+      "error": null
+    },
+    {
+      "file": "flyer13.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: Instagram-style screenshot",
+      "note": "",
+      "expected": {
+        "date": "2026-12-31",
+        "start": "21:00",
+        "venue": "Rooftop 21"
+      },
+      "got": {
+        "date": "2026-12-31",
+        "start": "21:00",
+        "venue": "Rooftop 21"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "correct"
+      },
+      "ocrConfidence": 90,
+      "ms": 1200,
+      "error": null
+    },
+    {
+      "file": "flyer14.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle, busy background",
+      "note": "The text is printed over a busy photo texture, so the adaptive threshold keeps speckles around the letters and OCR misreads them.",
+      "expected": {
+        "date": "2027-01-17",
+        "start": "22:00",
+        "venue": "The Cellar"
+      },
+      "got": {
+        "date": null,
+        "start": null,
+        "venue": "Dark, Room Sessions"
+      },
+      "verdict": {
+        "date": "missed",
+        "start": "missed",
+        "venue": "wrong"
+      },
+      "ocrConfidence": 62,
+      "ms": 1649,
+      "error": null
+    },
+    {
+      "file": "flyer15.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a wall at an angle",
+      "note": "",
+      "expected": {
+        "date": "2027-01-12",
+        "start": "19:00",
+        "venue": "Cafe Luna"
+      },
+      "got": {
+        "date": "2027-01-12",
+        "start": "19:00",
+        "venue": "Cafe Luna"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "correct"
+      },
+      "ocrConfidence": 89,
+      "ms": 809,
+      "error": null
+    },
+    {
+      "file": "flyer16.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle, motion blur",
+      "note": "Motion blur smears the thin strokes together, so \"10PM - 4AM\" is read as \"OPM - LAM\" and the venue line comes out as garbage.",
+      "expected": {
+        "date": "2026-12-26",
+        "start": "22:00",
+        "venue": "Sound Room"
+      },
+      "got": {
+        "date": null,
+        "start": null,
+        "venue": null
+      },
+      "verdict": {
+        "date": "missed",
+        "start": "missed",
+        "venue": "missed"
+      },
+      "ocrConfidence": 77,
+      "ms": 793,
+      "error": null
+    },
+    {
+      "file": "flyer17.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: Instagram-style screenshot",
+      "note": "",
+      "expected": {
+        "date": "2027-01-24",
+        "start": "22:00",
+        "venue": "Arcade Bar"
+      },
+      "got": {
+        "date": "2027-01-24",
+        "start": "22:00",
+        "venue": "Arcade Bar"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "correct"
+      },
+      "ocrConfidence": 91,
+      "ms": 1230,
+      "error": null
+    },
+    {
+      "file": "flyer18.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle",
+      "note": "",
+      "expected": {
+        "date": "2026-12-28",
+        "start": "16:00",
+        "venue": "The Garden"
+      },
+      "got": {
+        "date": "2026-12-28",
+        "start": "22:00",
+        "venue": "The Garden"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "wrong",
+        "venue": "correct"
+      },
+      "ocrConfidence": 93,
+      "ms": 967,
+      "error": null
+    },
+    {
+      "file": "flyer19.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a table at an angle, steep angle",
+      "note": "",
+      "expected": {
+        "date": "2027-01-08",
+        "start": "21:00",
+        "venue": "Lyric Theater"
+      },
+      "got": {
+        "date": "2027-01-08",
+        "start": "21:00",
+        "venue": "Lyric Theater"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "correct",
+        "venue": "correct"
+      },
+      "ocrConfidence": 86,
+      "ms": 991,
+      "error": null
+    },
+    {
+      "file": "flyer20.jpg",
+      "source": "Invented flyer (fictional event, DJs and venue), rendered and photographed in simulation: flyer on a wall at an angle, glare, dim light",
+      "note": "",
+      "expected": {
+        "date": "2026-12-12",
+        "start": "20:00",
+        "venue": "Starlight Lounge"
+      },
+      "got": {
+        "date": "2026-12-12",
+        "start": "03:00",
+        "venue": "Starlight Lounge"
+      },
+      "verdict": {
+        "date": "correct",
+        "start": "wrong",
+        "venue": "correct"
+      },
+      "ocrConfidence": 67,
+      "ms": 1238,
+      "error": null
+    }
+  ],
+  "summary": {
+    "date": {
+      "correct": 18,
+      "wrong": 0,
+      "missed": 2,
+      "total": 20
+    },
+    "start": {
+      "correct": 13,
+      "wrong": 4,
+      "missed": 3,
+      "total": 20
+    },
+    "venue": {
+      "correct": 16,
+      "wrong": 2,
+      "missed": 2,
+      "total": 20
+    },
+    "allCorrect": {
+      "correct": 11,
+      "total": 20
+    }
+  }
+}
