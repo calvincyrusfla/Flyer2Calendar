@@ -47,7 +47,7 @@
         </tbody>
       </table>
       </div>
-      <p class="hint">After OCR, <code>js/parse.js</code> uses plain rules to pick out the date, times, venue, address and lineup, and <code>js/ics.js</code> writes the calendar file. Libraries: OpenCV.js 4.10 and Tesseract.js 5 (English model), both running as WebAssembly in the page.</p>
+      <p class="hint">After OCR, <code>js/parse.js</code> uses plain rules to pick out the date, times, venue, address and lineup, and <code>js/ics.js</code> writes the calendar file. Libraries: OpenCV.js 4.10 and Tesseract.js 5 (English model), both running as WebAssembly in background Web Workers (<code>js/cv-worker.js</code> for OpenCV) so the page stays responsive.</p>
     </section>
 
     <section class="card" id="results">

@@ -1,59 +1,72 @@
-// Loads OpenCV.js and Tesseract.js once, on demand.
-// Both run entirely in the browser (WebAssembly). The user's images never leave the device:
-// only the libraries and the English OCR model are downloaded, and Tesseract caches its
-// model in IndexedDB so the second visit loads fast.
+// Starts the vision libraries once, on demand.
+// OpenCV.js runs in a background Web Worker (cv-worker.js) so the page never freezes;
+// Tesseract.js runs in its own worker. The user's images never leave the device:
+// only the libraries and the English OCR model are downloaded, and Tesseract caches
+// its model in IndexedDB so the second visit loads fast.
 
-// OpenCV.js sources, fastest first. jsDelivr is a global CDN; docs.opencv.org is the
-// official copy but is often slow, so it is only a fallback.
-const OPENCV_URLS = [
-  'https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js',
-  'https://docs.opencv.org/4.10.0/opencv.js',
-];
 const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
 
-function loadScript(src, timeoutMs = 0) {
+function loadScript(src) {
   return new Promise((resolve, reject) => {
     const existing = document.querySelector(`script[src="${src}"]`);
     if (existing && existing.dataset.loaded) return resolve();
     const s = existing || document.createElement('script');
-    let timer = null;
-    if (timeoutMs) timer = setTimeout(() => reject(new Error(`Timed out loading ${src}`)), timeoutMs);
     s.src = src;
     s.async = true;
-    s.addEventListener('load', () => { clearTimeout(timer); s.dataset.loaded = '1'; resolve(); });
-    s.addEventListener('error', () => { clearTimeout(timer); reject(new Error(`Could not load ${src}`)); });
+    s.addEventListener('load', () => { s.dataset.loaded = '1'; resolve(); });
+    s.addEventListener('error', () => reject(new Error(`Could not load ${src}`)));
     if (!existing) document.head.appendChild(s);
   });
 }
 
-let cvPromise = null;
+let worker = null;
+let nextId = 1;
+const pending = new Map();
+
+function getWorker() {
+  if (!worker) {
+    worker = new Worker(new URL('./cv-worker.js', import.meta.url), { type: 'module' });
+    worker.onmessage = e => {
+      const { id, ok, result, error } = e.data;
+      const p = pending.get(id);
+      if (!p) return;
+      pending.delete(id);
+      if (ok) p.resolve(result); else p.reject(new Error(error));
+    };
+    worker.onerror = e => {
+      const err = new Error(e.message || 'The vision worker stopped unexpectedly.');
+      for (const p of pending.values()) p.reject(err);
+      pending.clear();
+      worker = null;
+    };
+  }
+  return worker;
+}
+
+function call(type, imageData) {
+  return new Promise((resolve, reject) => {
+    const id = nextId++;
+    pending.set(id, { resolve, reject });
+    const w = getWorker();
+    if (imageData) w.postMessage({ id, type, imageData }, [imageData.data.buffer]);
+    else w.postMessage({ id, type });
+  });
+}
+
+let warm = null;
+// Downloads and starts OpenCV.js in the worker (safe to call many times).
 export function loadOpenCV() {
-  if (cvPromise) return cvPromise;
-  cvPromise = (async () => {
-    let lastError = null;
-    for (const url of OPENCV_URLS) {
-      try {
-        await loadScript(url, 60000);
-        lastError = null;
-        break;
-      } catch (e) {
-        lastError = e;
-        console.warn(e.message);
-      }
-    }
-    if (lastError) throw new Error('Could not download OpenCV.js. Check your internet connection and try again.');
-    // Some OpenCV.js builds expose cv as a Promise; others as a Module that
-    // finishes initialising a moment later. Poll until cv.Mat exists.
-    if (window.cv instanceof Promise) window.cv = await window.cv;
-    const started = Date.now();
-    while (!(window.cv && window.cv.Mat)) {
-      if (Date.now() - started > 60000) throw new Error('OpenCV.js took too long to start');
-      await new Promise(r => setTimeout(r, 50));
-    }
-    return window.cv;
-  })();
-  cvPromise.catch(() => { cvPromise = null; });
-  return cvPromise;
+  if (!warm) {
+    warm = call('warmup');
+    warm.catch(() => { warm = null; });
+  }
+  return warm;
+}
+
+// Runs edges -> contours -> warp -> threshold in the worker. Takes ownership of imageData.
+export async function runVision(imageData) {
+  await loadOpenCV();
+  return call('process', imageData);
 }
 
 export async function loadTesseract() {

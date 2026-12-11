@@ -31,7 +31,7 @@ A DJ playing several nights a week, juggling bookings from different promoters, 
 | 4 | Pixel arithmetic (inversion) and adaptive thresholding | A. Image fundamentals | Labs 01 and 02 | [`js/threshold.js`](js/threshold.js) |
 | 5 | Text detection and recognition (OCR, Tesseract LSTM) | C. Deep learning | Lab 19 | [`js/ocr.js`](js/ocr.js) |
 
-How the pieces connect: [`js/pipeline.js`](js/pipeline.js). Turning text into event fields: [`js/parse.js`](js/parse.js). Calendar file: [`js/ics.js`](js/ics.js). Local history (IndexedDB): [`js/storage.js`](js/storage.js). Page wiring: [`js/app.js`](js/app.js). Evaluation page: [`how-it-works.html`](how-it-works.html) and [`js/evaluate.js`](js/evaluate.js).
+How the pieces connect: [`js/pipeline.js`](js/pipeline.js). The OpenCV steps (1–4) run in a background Web Worker, [`js/cv-worker.js`](js/cv-worker.js), so the page never freezes while OpenCV.js starts up. Turning text into event fields: [`js/parse.js`](js/parse.js). Calendar file: [`js/ics.js`](js/ics.js). Local history (IndexedDB): [`js/storage.js`](js/storage.js). Page wiring: [`js/app.js`](js/app.js). Evaluation page: [`how-it-works.html`](how-it-works.html) and [`js/evaluate.js`](js/evaluate.js).
 
 ## Evaluation
 
