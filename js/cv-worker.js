@@ -38,7 +38,10 @@ function ensureCv() {
         if (Date.now() - started > 60000) throw new Error('OpenCV.js took too long to start.');
         await new Promise(r => setTimeout(r, 50));
       }
-      return self.cv;
+      // The OpenCV module object has its own .then() method. Returning it from an
+      // async function makes JavaScript treat it as a promise and wait on it forever,
+      // so hand it back wrapped in a plain object.
+      return { cv: self.cv };
     })();
     cvReady.catch(() => { cvReady = null; });
   }
@@ -108,7 +111,7 @@ function runPipeline(cv, imageData) {
 self.onmessage = async e => {
   const { id, type, imageData } = e.data;
   try {
-    const cv = await ensureCv();
+    const { cv } = await ensureCv();
     if (type === 'warmup') { self.postMessage({ id, ok: true }); return; }
     const result = runPipeline(cv, imageData);
     const transfer = Object.values(result.images).map(im => im.data.buffer);
